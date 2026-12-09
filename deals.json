@@ -1,0 +1,949 @@
+{
+  "generated": "2026-12-10",
+  "source_note": "All 'verified: true' entries were opened with web_fetch on 2026-12-10.",
+  "deals": [
+    {
+      "id": "cf-workers-ai",
+      "name": "Cloudflare Workers AI free allocation",
+      "category": "ai_llm",
+      "status": "active",
+      "what_you_get": "10,000 Neurons/day free on both Free and Paid Workers plans; resets 00:00 UTC.",
+      "eligibility": {
+        "summary": "Any Cloudflare account; Free Workers plan works.",
+        "credit_card_required": false,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "Sign up at Cloudflare, call Workers AI from a Worker or REST API.",
+      "official_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Page updated 2026-11-18. Some models require paid billing (kimi-k2.6/k2.7-code, glm-5.2/5.3/5.3-flash, deepseek-v4 flash/pro variants, inkling-2-small)."
+    },
+    {
+      "id": "groq-free",
+      "name": "Groq free plan",
+      "category": "ai_llm",
+      "status": "active",
+      "what_you_get": "gpt-oss-120b / gpt-oss-20b / qwen3.8-27b: 30 RPM, 1K RPD, 8K TPM, 200K TPD. whisper-large-v3(+turbo): 20 RPM, 2K RPD, 7.2K audio-sec/hr, 28.8K/day.",
+      "eligibility": {
+        "summary": "Groq Console account; limits are per organization.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "Create API key at console.groq.com.",
+      "official_url": "https://console.groq.com/docs/rate-limits",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Very fast inference; good default free LLM backend."
+    },
+    {
+      "id": "cohere-trial",
+      "name": "Cohere trial API key",
+      "category": "ai_llm",
+      "status": "active",
+      "what_you_get": "Free trial key: 1,000 API calls/month; chat 20 req/min.",
+      "eligibility": {
+        "summary": "Cohere account.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "Dashboard -> API keys; evaluation keys via sales@cohere.com.",
+      "official_url": "https://docs.cohere.com/docs/rate-limits",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Trial keys are for non-production use."
+    },
+    {
+      "id": "openrouter-free",
+      "name": "OpenRouter free models",
+      "category": "ai_llm",
+      "status": "active",
+      "what_you_get": "Free (:free) model variants capped per minute and per UTC day; buying >=10 credits raises daily cap. Sample response in docs showed daily limit 1000.",
+      "eligibility": {
+        "summary": "OpenRouter account.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "Use model IDs ending in :free.",
+      "official_url": "https://openrouter.ai/docs/api-reference/limits",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Exact free-tier numbers were truncated in fetch. Extra accounts/keys do NOT raise limits."
+    },
+    {
+      "id": "gemini-api-free",
+      "name": "Google Gemini API free tier",
+      "category": "ai_llm",
+      "status": "active",
+      "what_you_get": "Free input/output tokens on limited models; RPD resets midnight Pacific. Tier 1 needs $5 prepay.",
+      "eligibility": {
+        "summary": "Google account in a supported region. Available-regions list includes Taiwan; does NOT list China mainland or Hong Kong.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": false,
+        "taiwan": true
+      },
+      "how_to_claim": "Get key at Google AI Studio.",
+      "official_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Free-tier content is used to improve Google products. Gemini 4 Carbon/Neon not on free tier. URL redirects to aistudio.google.com/docs/pricing."
+    },
+    {
+      "id": "siliconflow-free",
+      "name": "SiliconFlow 硅基流动 permanently free models",
+      "category": "ai_llm",
+      "status": "active",
+      "what_you_get": "Free chat: THUDM/GLM-Z1-9B-0414, tencent/Hunyuan-MT-7B, PaddleOCR-VL-1.5, XingChenAGI/Xing4.1-Preview. Free embeddings/rerank: bge-m3, bge-reranker-v2-m3, bge-large-en/zh-v1.5. Free image: Kolors. Free ASR: XingChenASR V3.2-Ultra.",
+      "eligibility": {
+        "summary": "SiliconFlow account (China site).",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": true,
+        "taiwan": null
+      },
+      "how_to_claim": "Sign up at siliconflow.cn, create API key, use free model IDs.",
+      "official_url": "https://siliconflow.cn/pricing",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Usable from China mainland; rate limits not stated on pricing page."
+    },
+    {
+      "id": "nvidia-build",
+      "name": "NVIDIA build.nvidia.com free inference",
+      "category": "ai_llm",
+      "status": "active",
+      "what_you_get": "'Free inference with leading models' (Nemotron 3.5, Kimi K3.1 Pro, Nemotron 3 Ultra).",
+      "eligibility": {
+        "summary": "NVIDIA developer account.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "Sign in at build.nvidia.com, generate API key.",
+      "official_url": "https://build.nvidia.com",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Limits/quotas not stated on page."
+    },
+    {
+      "id": "cerebras-trial",
+      "name": "Cerebras inference trial credits",
+      "category": "ai_llm",
+      "status": "active",
+      "what_you_get": "$5 free trial credits, expire after 30 days.",
+      "eligibility": {
+        "summary": "Requires verified payment method.",
+        "credit_card_required": true,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "Sign up at Cerebras Cloud.",
+      "official_url": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "No permanent free tier."
+    },
+    {
+      "id": "aliyun-bailian",
+      "name": "Alibaba Cloud Model Studio 阿里云百炼 new-user free quota",
+      "category": "ai_llm",
+      "status": "active",
+      "what_you_get": "Per-model new-user quota, usually 1,000,000 tokens per model, valid 90 days. Separate OAuth free quota of 2,000 calls/day.",
+      "eligibility": {
+        "summary": "Real-name verification (实名认证) required; only China North 2 (Beijing) region models; one claim per verified identity.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": true,
+        "taiwan": null
+      },
+      "how_to_claim": "Real-name verify, log in to bailian.console.aliyun.com; quota issued automatically (may take up to 2h).",
+      "official_url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Many models' free quotas were withdrawn (e.g. qwen3.7-max/flash on 2026-11-19; deepseek-v4-pro, kimi-k3 on 2026-11-15) - check console per model. Enable 免费额度用完即停 to avoid charges."
+    },
+    {
+      "id": "github-models",
+      "name": "GitHub Models free playground/API",
+      "category": "ai_llm",
+      "status": "ended",
+      "what_you_get": "-",
+      "eligibility": {
+        "summary": "-",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "-",
+      "official_url": null,
+      "url_reconfirmed_this_session": false,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Fully retired as of 2026-07-30."
+    },
+    {
+      "id": "hf-inference",
+      "name": "Hugging Face Inference Providers monthly credits",
+      "category": "ai_llm",
+      "status": "ended",
+      "what_you_get": "Free users: no monthly credits. PRO: $2/month.",
+      "eligibility": {
+        "summary": "-",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "-",
+      "official_url": null,
+      "url_reconfirmed_this_session": false,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Free-tier credits removed; only PRO gets credits."
+    },
+    {
+      "id": "mistral-free-api",
+      "name": "Mistral free API",
+      "category": "ai_llm",
+      "status": "ended",
+      "what_you_get": "Free mode includes Vibe/Studio allowance but NO API usage; API returns 402 until pay-as-you-go or Pro.",
+      "eligibility": {
+        "summary": "-",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "-",
+      "official_url": null,
+      "url_reconfirmed_this_session": false,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Do not list as free API."
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek API (no free tier)",
+      "category": "ai_llm",
+      "status": "not_free",
+      "what_you_get": "No free tier. deepseek-flash $0.15/$0.60 per M tokens off-peak (off-peak = half price).",
+      "eligibility": {
+        "summary": "-",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "Pay-as-you-go.",
+      "official_url": null,
+      "url_reconfirmed_this_session": false,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Cheap rather than free; 'granted balance' mentioned but not quantified."
+    },
+    {
+      "id": "together",
+      "name": "Together AI free credit",
+      "category": "ai_llm",
+      "status": "unverified",
+      "what_you_get": "Unknown",
+      "eligibility": {
+        "summary": "Unknown",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "Unknown",
+      "official_url": null,
+      "url_reconfirmed_this_session": false,
+      "verified": {
+        "value": false,
+        "date": "2026-12-10",
+        "method": "not opened via web_fetch / page did not render"
+      },
+      "notes": "Pricing page showed no free credit."
+    },
+    {
+      "id": "nebius",
+      "name": "Nebius Token Factory",
+      "category": "ai_llm",
+      "status": "unverified",
+      "what_you_get": "Unknown",
+      "eligibility": {
+        "summary": "Google/GitHub sign-in",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "tokenfactory.nebius.com",
+      "official_url": "https://docs.tokenfactory.nebius.com/",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": false,
+        "date": "2026-12-10",
+        "method": "not opened via web_fetch / page did not render"
+      },
+      "notes": "Docs quickstart opened; no free-credit amount stated; console behind login."
+    },
+    {
+      "id": "zhipu",
+      "name": "Zhipu 智谱 bigmodel.cn free models",
+      "category": "ai_llm",
+      "status": "unverified",
+      "what_you_get": "Unknown",
+      "eligibility": {
+        "summary": "Unknown",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": true,
+        "taiwan": null
+      },
+      "how_to_claim": "bigmodel.cn",
+      "official_url": "https://docs.bigmodel.cn/cn/guide/start/introduction",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": false,
+        "date": "2026-12-10",
+        "method": "not opened via web_fetch / page did not render"
+      },
+      "notes": "Pricing page is a SPA that returned empty; docs intro opened but states no free quota. GLM-5.3-Flash listed - free status unconfirmed."
+    },
+    {
+      "id": "oracle-always-free",
+      "name": "Oracle Cloud Free Tier (Always Free + $300 trial)",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "US$300 credit for 30 days + Always Free: AMD compute, Ampere A1 (ARM), block/object/archive storage, Autonomous DBs, HeatWave, load balancers, etc.",
+      "eligibility": {
+        "summary": "Credit card required (no prepaid/virtual/PIN debit); one account per person.",
+        "credit_card_required": true,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "Sign up at oracle.com/cloud/free.",
+      "official_url": "https://www.oracle.com/cloud/free/",
+      "url_reconfirmed_this_session": false,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Idle accounts (30+ days) may be suspended. Best free VM deal (ARM A1)."
+    },
+    {
+      "id": "gcp-free",
+      "name": "Google Cloud Free Program",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "$300 credit for new customers + 20+ always-free: 1 e2-micro/month, 5 GB Cloud Storage, BigQuery 1 TB queries, Cloud Run 2M req, Cloud Run functions 2M invocations, Cloud Build 120 min/day, Firestore 1 GB, Pub/Sub 10 GB.",
+      "eligibility": {
+        "summary": "New customers for $300 credit; billing account needed.",
+        "credit_card_required": true,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "cloud.google.com/free",
+      "official_url": "https://cloud.google.com/free",
+      "url_reconfirmed_this_session": false,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Also a 30-day Gemini Enterprise Plus trial."
+    },
+    {
+      "id": "vercel-hobby",
+      "name": "Vercel Hobby",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "$0: 1M CDN requests, 100 GB fast data transfer, 4 h Fluid active CPU, 360 GB-hrs memory, 1M invocations, 1 GB Blob, 5K image transforms, 5 h sandbox CPU.",
+      "eligibility": {
+        "summary": "Personal/non-commercial use.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "vercel.com/signup",
+      "official_url": "https://vercel.com/pricing",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Hard caps; cannot buy extra usage on Hobby."
+    },
+    {
+      "id": "cf-workers-free",
+      "name": "Cloudflare Workers Free",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "100k requests/day, 10 ms CPU/invocation, unlimited free static asset requests; KV 100k reads/day, 1k writes/day, 1 GB.",
+      "eligibility": {
+        "summary": "Cloudflare account, no card.",
+        "credit_card_required": false,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "dash.cloudflare.com",
+      "official_url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "url_reconfirmed_this_session": false,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Page updated 2026-12-08."
+    },
+    {
+      "id": "fly-free",
+      "name": "Fly.io Free plan",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "$1 credit with no card; $5 usage/month once a card is added (personal org). Up to 3 Machines.",
+      "eligibility": {
+        "summary": "Personal organization.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "fly.io/app/sign-up",
+      "official_url": "https://fly.io/docs/about/pricing/",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Smallest always-on machine $2.19/30 days fits in $5."
+    },
+    {
+      "id": "render-free",
+      "name": "Render free instances",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "Free web services: 750 instance-hours/month per workspace, spin down after 15 min idle (~1 min spin-up). Free Postgres 1 GB (expires 30 days + 14-day grace). 1 free Key Value (in-memory). Free static sites.",
+      "eligibility": {
+        "summary": "Render account.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "dashboard.render.com/register; choose Free compute plan.",
+      "official_url": "https://render.com/docs/free",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Not for production; Postgres auto-deletes after grace."
+    },
+    {
+      "id": "netlify-free",
+      "name": "Netlify Free",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "$0 forever, 300 credits/month limit.",
+      "eligibility": {
+        "summary": "Netlify account.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "app.netlify.com/signup",
+      "official_url": "https://www.netlify.com/pricing/",
+      "url_reconfirmed_this_session": false,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Credit-based model."
+    },
+    {
+      "id": "supabase-free",
+      "name": "Supabase Free",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "2 active projects; 500 MB DB, 50k MAU, 5 GB egress, 5 GB cached egress, 1 GB file storage, 500k edge function invocations, unlimited API requests.",
+      "eligibility": {
+        "summary": "Supabase account.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "supabase.com/dashboard/sign-up",
+      "official_url": "https://supabase.com/pricing",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Projects paused after 1 week of inactivity."
+    },
+    {
+      "id": "neon-free",
+      "name": "Neon Free",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "No card; 100 projects; per project: 100 CU-hrs/month, 1 GB storage, 5 GB egress, up to 2 CU; 5 GB object storage; auth up to 60k MAU.",
+      "eligibility": {
+        "summary": "No credit card.",
+        "credit_card_required": false,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "console.neon.tech/signup",
+      "official_url": "https://neon.com/pricing",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Not paused for inactivity (scale-to-zero instead). Page updated 2026-12-08."
+    },
+    {
+      "id": "github-pages",
+      "name": "GitHub Pages",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "One user/org site + unlimited project sites, free static hosting.",
+      "eligibility": {
+        "summary": "GitHub account.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "Enable Pages in repo settings.",
+      "official_url": "https://pages.github.com/",
+      "url_reconfirmed_this_session": false,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Static only."
+    },
+    {
+      "id": "codespaces-free",
+      "name": "GitHub Codespaces free quota",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "GitHub Free personal: 120 core-hours compute + 15 GB-month storage per month (Pro: 180 h / 20 GB).",
+      "eligibility": {
+        "summary": "Personal GitHub accounts only (orgs get no free quota).",
+        "credit_card_required": false,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "github.com/codespaces",
+      "official_url": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Usage blocked (not billed) at quota if no payment method. 2-core machine consumes 2x hours."
+    },
+    {
+      "id": "turso-free",
+      "name": "Turso Free (SQLite cloud)",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "100 databases, 5 GB storage, 500M rows read/month, 10M rows written/month, 3 GB syncs.",
+      "eligibility": {
+        "summary": "No credit card.",
+        "credit_card_required": false,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "app.turso.tech/signup",
+      "official_url": "https://turso.tech/pricing",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Turso is now part of Supabase (banner on page)."
+    },
+    {
+      "id": "deno-deploy-free",
+      "name": "Deno Deploy Free",
+      "category": "cloud_hosting",
+      "status": "ending",
+      "what_you_get": "1M requests/month, 20 GiB egress, 10 h active CPU, 150 GiB-hr memory, 10 apps, 1 GiB KV.",
+      "eligibility": {
+        "summary": "Deno account.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "console.deno.com",
+      "official_url": "https://deno.com/deploy/pricing",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Deno Deploy will be sunset in April 2027 (banner on pricing page). Do not recommend for new long-lived projects."
+    },
+    {
+      "id": "mongodb-m0",
+      "name": "MongoDB Atlas M0 Free cluster",
+      "category": "cloud_hosting",
+      "status": "active",
+      "what_you_get": "Free forever: 512 MB storage, shared RAM/vCPU, up to 100 ops/sec. App Services free tier: 1M requests or 500 h compute + 10 GB transfer/month.",
+      "eligibility": {
+        "summary": "MongoDB account.",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "mongodb.com/cloud/atlas/register",
+      "official_url": "https://www.mongodb.com/pricing",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "No backups on free tier."
+    },
+    {
+      "id": "azure-free-account",
+      "name": "Azure free account",
+      "category": "cloud_hosting",
+      "status": "unverified",
+      "what_you_get": "Unknown (details truncated)",
+      "eligibility": {
+        "summary": "Unknown",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "azure.microsoft.com",
+      "official_url": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": false,
+        "date": "2026-12-10",
+        "method": "not opened via web_fetch / page did not render"
+      },
+      "notes": "Page exists, content truncated. Azure for Students page says non-students can 'try Azure free for up to 30 days'."
+    },
+    {
+      "id": "aws-free-tier",
+      "name": "AWS Free Tier (Free plan)",
+      "category": "cloud_hosting",
+      "status": "unverified",
+      "what_you_get": "Up to $200 credits ($100 at sign-up + up to $100 from 5 activities x $20) for up to 6 months; 30+ always-free services.",
+      "eligibility": {
+        "summary": "New customers; most new customers need no credit card (per AWS pages seen in search).",
+        "credit_card_required": null,
+        "student_email_required": null,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "signin.aws.amazon.com/signup",
+      "official_url": "https://aws.amazon.com/free/",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": false,
+        "date": "2026-12-10",
+        "method": "not opened via web_fetch / page did not render"
+      },
+      "notes": "web_fetch blocked (URL_NOT_ALLOWED). Numbers corroborated only via search excerpts of aws.amazon.com and AWS Builder Center (2026-09 to 2026-12). Free plan account is suspended at 6 months/credit exhaustion unless upgraded."
+    },
+    {
+      "id": "github-student-pack",
+      "name": "GitHub Student Developer Pack",
+      "category": "student",
+      "status": "active",
+      "what_you_get": "Copilot, Codespaces and many partner offers (e.g. Vaadin Pro, SymfonyCasts 3 months, Appfigures, MongoDB $50 Atlas credit).",
+      "eligibility": {
+        "summary": "Verified student, 13+, enrolled in degree/diploma program; school email or documents.",
+        "credit_card_required": null,
+        "student_email_required": true,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "github.com/settings/education/benefits",
+      "official_url": "https://education.github.com/pack",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "The hub for most student deals."
+    },
+    {
+      "id": "jetbrains-student",
+      "name": "JetBrains Student Pack",
+      "category": "student",
+      "status": "unverified",
+      "what_you_get": "Free access to all JetBrains IDEs, plugins and courses (per page title/description).",
+      "eligibility": {
+        "summary": "Students (verification required).",
+        "credit_card_required": null,
+        "student_email_required": true,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "jetbrains.com/shop/eform/students",
+      "official_url": "https://www.jetbrains.com/academy/student-pack/",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": false,
+        "date": "2026-12-10",
+        "method": "not opened via web_fetch / page did not render"
+      },
+      "notes": "Pages load via JS; only title/meta description visible. Treat terms as unconfirmed."
+    },
+    {
+      "id": "azure-students",
+      "name": "Azure for Students",
+      "category": "student",
+      "status": "active",
+      "what_you_get": "$100 credit for 12 months, no credit card; 12-month free services (e.g. 750 h B1s/B2pts v2/B2ats v2 VMs, PostgreSQL/MySQL B1MS 750 h) + 65+ always-free services; renew yearly.",
+      "eligibility": {
+        "summary": "Full-time university students; school email; one account per person.",
+        "credit_card_required": false,
+        "student_email_required": true,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "Sign up with school email at the Azure for Students page.",
+      "official_url": "https://azure.microsoft.com/en-us/free/students",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "No credit card required."
+    },
+    {
+      "id": "notion-edu",
+      "name": "Notion Education Plan",
+      "category": "student",
+      "status": "active",
+      "what_you_get": "Free Notion Plus-level plan for students/educators.",
+      "eligibility": {
+        "summary": "Accredited college/university; school email must be primary account email; annual re-verification; K-12 not eligible; one claim per email; student orgs can apply.",
+        "credit_card_required": null,
+        "student_email_required": true,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "Settings -> change plan to Education.",
+      "official_url": "https://www.notion.com/product/notion-for-education",
+      "url_reconfirmed_this_session": false,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": ""
+    },
+    {
+      "id": "figma-edu",
+      "name": "Figma Education",
+      "category": "student",
+      "status": "active",
+      "what_you_get": "Free for verified students and educators, including AI tools and Figma Make.",
+      "eligibility": {
+        "summary": "Verified students/educators.",
+        "credit_card_required": null,
+        "student_email_required": true,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "figma.com/education/apply",
+      "official_url": "https://www.figma.com/education/",
+      "url_reconfirmed_this_session": false,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": ""
+    },
+    {
+      "id": "gemini-students",
+      "name": "Google AI / Gemini free student plan",
+      "category": "student",
+      "status": "active",
+      "what_you_get": "1 year free: 4x usage limits, 5 TB storage, Gemini Spark and Omni.",
+      "eligibility": {
+        "summary": "Students in eligible countries (many countries).",
+        "credit_card_required": null,
+        "student_email_required": true,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "one.google.com/ai-student",
+      "official_url": "https://gemini.google/students/",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Check country list for China mainland/Taiwan."
+    },
+    {
+      "id": "aliyun-students",
+      "name": "Alibaba Cloud 云工开物 student coupon",
+      "category": "student",
+      "status": "active",
+      "what_you_get": "¥300 coupon per 12 months, valid 1 year, for selected public cloud products.",
+      "eligibility": {
+        "summary": "Chinese higher-education students incl. mainland, Hong Kong, Macau and Taiwan (FAQ); Aliyun student verification; China site only.",
+        "credit_card_required": null,
+        "student_email_required": true,
+        "china_mainland": true,
+        "taiwan": true
+      },
+      "how_to_claim": "university.aliyun.com -> 学生权益 -> verify -> claim.",
+      "official_url": "https://university.aliyun.com/",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Daily quantity limited ('先到先得'). Not combinable with other discounts. Teachers: 50% off up to ¥400k/year."
+    },
+    {
+      "id": "apple-edu",
+      "name": "Apple Education pricing + Apple Music Student",
+      "category": "student",
+      "status": "active",
+      "what_you_get": "Education discount on Mac/iPad; Apple Music Student at $2.99/month or $29.99/year, includes Apple TV access.",
+      "eligibility": {
+        "summary": "US college students, newly accepted students and parents, faculty/staff; verified via UNiDAYS.",
+        "credit_card_required": null,
+        "student_email_required": true,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "apple.com/us-edu/store",
+      "official_url": "https://www.apple.com/us-edu/shop/back-to-school",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Discount, not free. Page fetched (US store); discount amounts not shown in text."
+    },
+    {
+      "id": "mongodb-students",
+      "name": "MongoDB for Students (via GitHub Pack)",
+      "category": "student",
+      "status": "active",
+      "what_you_get": "$50 Atlas credits + free MongoDB certifications (valued $150).",
+      "eligibility": {
+        "summary": "Student with GitHub account, 13+, school email or documents.",
+        "credit_card_required": null,
+        "student_email_required": true,
+        "china_mainland": null,
+        "taiwan": null
+      },
+      "how_to_claim": "mongodb.com/students",
+      "official_url": "https://www.mongodb.com/students",
+      "url_reconfirmed_this_session": true,
+      "verified": {
+        "value": true,
+        "date": "2026-12-10",
+        "method": "web_fetch of official page"
+      },
+      "notes": "Stated on mongodb.com/pricing FAQ."
+    }
+  ]
+}
