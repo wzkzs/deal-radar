@@ -6,10 +6,12 @@ Standard library only, so it runs in a plain python:3.12-slim image.
 """
 import concurrent.futures as cf
 import datetime as dt
+import html.parser
 import json
 import os
 import re
 import sqlite3
+import urllib.parse
 import urllib.request
 
 ROOT = os.environ.get("RADAR_ROOT", "/mnt/archil")
@@ -20,6 +22,127 @@ DEAD_WORDS = re.compile(
     r"retired|sunset|offer expired|not accepting|waitlist closed)",
     re.I,
 )
+
+# Elements whose text a reader never sees as page content: markup, scripts, chrome.
+SKIP_TAGS = {"script", "style", "noscript", "nav", "footer", "header", "template", "svg"}
+# Elements that visually start a new line, so words on either side are not fused.
+BLOCK_TAGS = {
+    "p", "div", "br", "li", "tr", "td", "th", "h1", "h2", "h3", "h4", "h5", "h6",
+    "section", "article", "aside", "blockquote", "table", "ul", "ol", "main", "dt", "dd",
+}
+
+# A dead phrase only counts when one of the deal's own keywords sits this close to it.
+CONTEXT_WINDOW = 120
+SNIPPET_PAD = 60
+MAX_HITS = 5
+
+# Words that appear in most deal names, so they cannot tell one deal from another.
+GENERIC_WORDS = {
+    "free", "freebie", "plan", "plans", "trial", "api", "key", "keys", "credit",
+    "credits", "tier", "tiers", "model", "models", "allocation", "quota", "new",
+    "user", "users", "student", "students", "permanently", "playground", "pricing",
+    "page", "offer", "deal", "program", "and", "the", "for", "with", "from", "tokens",
+    "monthly", "inference", "via", "plus", "com", "net", "org", "io", "www",
+}
+# Host labels that say nothing about which product the page belongs to.
+GENERIC_HOSTS = {
+    "www", "www2", "com", "org", "net", "io", "co", "dev", "ai", "app", "docs",
+    "developers", "developer", "console", "help", "learn", "platform", "build",
+    "support", "reference", "pricing", "site", "web", "cn", "tech",
+}
+
+
+class _TextExtractor(html.parser.HTMLParser):
+    """Collects the text a reader would see, dropping tags and skipped elements."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self._skip_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in SKIP_TAGS:
+            self._skip_depth += 1
+        elif tag in BLOCK_TAGS:
+            self.parts.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in SKIP_TAGS:
+            self._skip_depth = max(0, self._skip_depth - 1)
+        elif tag in BLOCK_TAGS:
+            self.parts.append(" ")
+
+    def handle_data(self, data):
+        if self._skip_depth == 0:
+            self.parts.append(data)
+
+
+def visible_text(markup):
+    """Visible words of an HTML page: no markup, scripts, styles or nav/footer chrome."""
+    parser = _TextExtractor()
+    parser.feed(markup)
+    parser.close()
+    return re.sub(r"\s+", " ", "".join(parser.parts)).strip()
+
+
+def deal_keywords(deal):
+    """Distinctive words naming this deal, taken from its name, provider and URL host."""
+    sources = [deal.get("name") or "", deal.get("provider") or ""]
+    words = re.findall(r"[a-z0-9]+|[\u4e00-\u9fff]+", " ".join(sources).lower())
+    host = urllib.parse.urlsplit(deal.get("official_url") or "").hostname or ""
+    host_words = [part for part in host.lower().split(".") if part not in GENERIC_HOSTS]
+    keywords = []
+    for word in words + host_words:
+        minimum = 2 if re.fullmatch(r"[\u4e00-\u9fff]+", word) else 3
+        if word.isdigit() or word in GENERIC_WORDS or word in keywords:
+            continue
+        if len(word) >= minimum:
+            keywords.append(word)
+    return keywords or ["free", "trial", "offer", "credit"]
+
+
+def _keyword_pattern(keywords):
+    parts = []
+    for keyword in keywords:
+        if re.search(r"[a-z0-9]", keyword):
+            parts.append(r"(?<![a-z0-9])" + re.escape(keyword) + r"(?![a-z0-9])")
+        else:
+            parts.append(re.escape(keyword))
+    return re.compile("|".join(parts), re.I)
+
+
+def _snippet(text, start, end):
+    low = max(0, start - SNIPPET_PAD)
+    high = min(len(text), end + SNIPPET_PAD)
+    body = re.sub(r"\s+", " ", text[low:high]).strip()
+    return ("…" if low else "") + body + ("…" if high < len(text) else "")
+
+
+def find_dead_hits(text, keywords, limit=MAX_HITS):
+    """Dead phrases that sit within CONTEXT_WINDOW chars of one of the deal's keywords.
+
+    Returns (words, snippet): the lowercased dead phrases in page order and the
+    context around the first one, so a report can show why it fired.
+    """
+    anchor = _keyword_pattern(keywords)
+    words, snippet = [], ""
+    for match in DEAD_WORDS.finditer(text):
+        window = text[max(0, match.start() - CONTEXT_WINDOW):match.end() + CONTEXT_WINDOW]
+        if not anchor.search(window):
+            continue
+        word = re.sub(r"\s+", " ", match.group(0)).lower()
+        if word not in words:
+            words.append(word)
+        if not snippet:
+            snippet = _snippet(text, match.start(), match.end())
+        if len(words) >= limit:
+            break
+    return words, snippet
+
+
+def analyze(deal, markup):
+    """Dead-word verdict for one page: (dead_words, dead_context)."""
+    return find_dead_hits(visible_text(markup), deal_keywords(deal))
 
 
 def fetch(url, timeout=20):
@@ -34,12 +157,20 @@ def fetch(url, timeout=20):
         return None, url, "", f"{type(e).__name__}: {e}"[:200]
 
 
-def check(deal):
+def check(deal, fetch_page=None):
     url = deal.get("official_url")
     if not url:
-        return {"id": deal["id"], "health": "no_url"}
-    status, final_url, body, err = fetch(url)
-    hits = sorted(set(m.group(0).lower() for m in DEAD_WORDS.finditer(body)))[:5]
+        return {
+            "id": deal["id"],
+            "health": "no_url",
+            "http_status": None,
+            "final_url": None,
+            "dead_words": [],
+            "dead_context": "",
+            "error": None,
+        }
+    status, final_url, body, err = (fetch_page or fetch)(url)
+    hits, dead_context = analyze(deal, body) if body else ([], "")
     if err or status is None:
         health = "unreachable"
     elif status >= 400 and status not in (401, 403, 429):
@@ -56,6 +187,7 @@ def check(deal):
         "http_status": status,
         "final_url": final_url,
         "dead_words": hits,
+        "dead_context": dead_context,
         "error": err,
     }
 
