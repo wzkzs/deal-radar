@@ -1,0 +1,16 @@
+name: ❌ 报告失效 / 误报
+description: 某个羊毛已经领不到了，或者被错误地标成失效
+title: "[失效] "
+labels: [dead-deal]
+body:
+  - type: input
+    id: name
+    attributes: {label: 哪一个羊毛（名称）}
+    validations: {required: true}
+  - type: dropdown
+    id: kind
+    attributes: {label: 情况, options: ["已经领不到了", "页面标成失效但其实还能领（误报）", "信息过时（额度/条件变了）"]}
+    validations: {required: true}
+  - type: textarea
+    id: detail
+    attributes: {label: 说明（可附截图或链接）}

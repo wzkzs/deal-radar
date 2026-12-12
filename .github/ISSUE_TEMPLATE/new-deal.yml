@@ -1,0 +1,26 @@
+name: 🐑 提交新羊毛
+description: 发现一个新的免费额度 / 免费主机 / 学生福利
+title: "[新羊毛] "
+labels: [new-deal]
+body:
+  - type: input
+    id: name
+    attributes: {label: 名称, placeholder: "例如：某某云 免费 VPS"}
+    validations: {required: true}
+  - type: input
+    id: url
+    attributes: {label: 官方页面链接}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: 能领到什么, placeholder: "额度、时长、配置"}
+    validations: {required: true}
+  - type: dropdown
+    id: card
+    attributes: {label: 需要绑卡吗, options: ["不需要", "需要", "不确定"]}
+  - type: dropdown
+    id: china
+    attributes: {label: 中国大陆能用吗, options: ["能", "不能", "不确定"]}
+  - type: textarea
+    id: claim
+    attributes: {label: 怎么领（可选）}

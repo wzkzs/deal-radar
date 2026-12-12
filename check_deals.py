@@ -194,7 +194,10 @@ def check(deal, fetch_page=None):
 
 def main():
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
-    deals = json.load(open(f"{ROOT}/data/deals.json"))["deals"]
+    deals_path = os.environ.get("DEALS_FILE") or (
+        f"{ROOT}/data/deals.json" if os.path.exists(f"{ROOT}/data/deals.json") else f"{ROOT}/deals.json"
+    )
+    deals = json.load(open(deals_path, encoding="utf-8"))["deals"]
     with cf.ThreadPoolExecutor(max_workers=12) as ex:
         results = list(ex.map(check, deals))
     by_id = {d["id"]: d for d in deals}
